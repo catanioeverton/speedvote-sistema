@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* --- CONFIGURAÇÃO DE TEMA (Tailwind v4) --- */
+@theme {
+  --color-brand-dark: #050A18;
+  --color-brand-glass: rgba(255, 255, 255, 0.05);
+  --blur-glass: 12px;
+
+  /* ESTA É A LINHA MÁGICA QUE MUDA A FONTE DO SISTEMA TODO */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- ESTILOS GLOBAIS --- */
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: var(--color-brand-dark);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #1e3a8a, #050a18);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* --- COMPONENTES DE VIDRO (GLASSMORPHISM) --- */
+.glass-panel {
+  background: var(--color-brand-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  border-radius: 24px;
+}
+
+/* --- UTILITÁRIOS DE ANIMAÇÃO --- */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- TOOLTIPS DA BARRA LATERAL AJUSTADOS --- */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:before {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 15px;
+  padding: 8px 14px;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  /* Evita que o tooltip interfira no clique */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  /* Prioridade máxima sobre o glass-panel */
+}
+
+[data-tooltip]:hover:before {
+  opacity: 1;
+  visibility: visible;
+  margin-left: 10px;
+}
+
+/* --- NOVAS ANIMAÇÕES E EFEITOS PREMIUM (LANDING PAGE) --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Efeito de Vidro Premium com Borda Dinâmica */
+.glass-premium {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* O brilho azul (glow) que fica atrás dos elementos */
+.glow-bg {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  /* Aumentado para o texto "respirar" */
+  font-weight: 400;
+  color-scheme: dark;
+
+  /* Melhorando o branco padrão para não cansar a vista */
+  color: #f8fafc;
+
+  background-color: var(--color-brand-dark);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Forçar a limpeza de qualquer fonte pixelada que tenha sobrado */
+* {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Ajuste de Contraste para as classes do Tailwind */
+.text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+/* Cinza mais claro */
+.text-gray-500 {
+  color: #64748b !important;
+}
+
+/* Cinza médio legível */
+
+/* Melhorando a leitura de inputs e selects */
+input,
+select,
+textarea {
+  font-size: 14px !important;
+  letter-spacing: 0.01em;
+}

@@ -1,0 +1,15 @@
+/* Limpeza para não interferir no layout do Dashboard */
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Suavização para textos em negrito no fundo escuro */
+b,
+strong,
+.font-bold,
+.font-black {
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: subpixel-antialiased;
+}

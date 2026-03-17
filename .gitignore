@@ -1,0 +1,14 @@
+# Ignorar arquivos do Backend
+backend-voting/node_modules/
+backend-voting/google-credentials.json
+backend-voting/database.db
+backend-voting/uploads/
+backend-voting/dist/
+
+# Ignorar arquivos do Frontend
+voting-system/node_modules/
+voting-system/dist/
+
+# Outros
+.env
+.DS_Store
